@@ -1,0 +1,247 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root{color-scheme:dark;--bg:#09141e;--card:#112230;--line:#203647;--mint:#58ebc5;--sub:#a1b7c7;--white:#f3f9ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.55 Arial,sans-serif}
+button,input,textarea{color:inherit;font:inherit;border:none;background:none;outline-offset:3px}
+button{cursor:pointer;padding:0;transition:transform .16s}button:active{transform:scale(.97)}button:disabled{opacity:.5}
+svg{vertical-align:middle;flex:none}
+#app{max-width:540px;margin:auto;padding:14px 20px 106px}
+header,.line,.brand,.row,.tile,.pair,.nav,.link,.split{display:flex;align-items:center}
+header,.line,.split{justify-content:space-between}
+header{direction:ltr;height:46px;margin-bottom:10px}
+.brand{font:700 21px Arial;letter-spacing:-.6px;gap:9px}
+.brand svg,.link,.accent{color:var(--mint)}
+.lang{border:1px solid var(--line);border-radius:25px;color:#cbdae6;padding:6px 15px;font-size:13px;min-height:38px}
+h1,h2,p{margin:0}h1{font-size:25px;line-height:1.5;margin:14px 0 4px}h2{font-size:17px;margin:21px 0 10px}
+p,.sub,small{font-size:13px;color:var(--sub);line-height:1.7}
+.hero{text-align:center;padding:8px 0 19px;background:radial-gradient(ellipse closest-side,#0e3e42,transparent);margin:0 -18px}
+.hero.off{background:radial-gradient(ellipse closest-side,#143446,transparent);--mint:#85c9fa}
+.hero.off .power:after{background:linear-gradient(#1b405a,#132f42);box-shadow:0 0 27px #55afff1f}
+.hero p{max-width:365px;margin:4px auto 0;padding:0 17px}
+.hero .label{color:var(--mint);font-size:12px;display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:4px 14px;background:#112633;margin-bottom:15px}
+.label:before{content:"";display:inline-block;width:7px;height:7px;border-radius:100%;background:currentColor}
+.hero{padding-bottom:9px}
+.hero .label.bad{color:#ffc472}
+.off h1{color:#ace1ff}
+.note{font-size:12px;text-align:center;color:var(--sub);margin:9px 0}
+.info{display:block;max-width:350px;margin:2px auto 10px;text-align:center}
+
+.hero h1{font-size:22px;margin:11px 0 0}
+.power{position:relative;display:block;margin:0 auto;width:clamp(154px,24vh,207px);height:clamp(154px,24vh,207px);border-radius:100%;background:repeating-conic-gradient(currentColor 0deg .8deg,transparent 1deg 6deg);color:var(--mint)}
+.power:before,.power:after,.center{content:"";position:absolute;border-radius:100%;top:5%;right:5%;bottom:5%;left:5%;background:#0a202b;border:1px solid #295354}
+.power:after{top:11%;right:11%;bottom:11%;left:11%;border:2px solid currentColor;background:radial-gradient(circle at 50% 0,#23685f,#0c2b33 85%);box-shadow:0 0 24px #37ffce29,inset 0 0 24px #67fcdc18}
+.off .power:after{box-shadow:none;background:#162631}
+.center{top:20%;right:20%;bottom:20%;left:20%;background:none;border:0;z-index:2;display:grid;place-items:center}
+.center svg{width:66%;height:66%}
+.on .power:after{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 32px #37ffce52,inset 0 0 34px #67fcdc27}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.card,.tile,.url,textarea{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.card{padding:16px;margin:10px 0}
+.tile,.row{gap:12px;text-align:start;width:100%}
+.tile{padding:15px;margin-bottom:12px}
+.row{padding:13px 0;min-height:60px}.row+.row{border-top:1px solid var(--line)}.row:first-child{padding-top:0}.row:last-child{padding-bottom:0}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.icon{background:#1a3543;color:var(--mint);border-radius:14px;height:44px;width:44px;display:grid;place-items:center;flex:none}
+.icon.blue{background:#192f4b;color:#8abaff}
+.pair{gap:10px}.pair>*{flex:1;min-width:0}
+.metric{border-inline-end:1px solid var(--line)}.num{font:bold 27px/1.3 Arial;letter-spacing:-.8px;display:block}
+.metrics{text-align:center;margin-bottom:12px}
+.link{gap:4px;font-size:14px;min-height:40px}
+.go,.alt{font-weight:bold;min-height:50px;border-radius:16px;padding:11px 16px;width:100%}
+.go{background:var(--mint);color:#052522}.alt{background:#193344;color:#cbf7ed}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d1925;border-top:1px solid var(--line);padding:9px 4px 10px;max-width:540px;margin:auto;z-index:5}
+.nav button{flex:1;color:#88a3b7;font-size:12px;display:grid;justify-items:center;gap:4px;min-height:49px}
+.nav .sel{color:var(--mint);font-weight:bold}
+#toast{z-index:8;position:fixed;bottom:85px;left:16px;right:16px;text-align:center;pointer-events:none}
+#toast span{background:#d2fff3;color:#11252b;border-radius:17px;display:inline-block;box-shadow:0 5px 20px #0006;padding:14px 20px;max-width:440px}
+.switch{width:44px;height:26px;background:#354c5e;border-radius:20px;padding:4px;direction:ltr;flex:none}
+.switch:before{display:block;content:"";width:18px;height:18px;background:white;border-radius:50%}
+.switch.y{background:#24b99b}.switch.y:before{margin-left:18px}
+.url{display:flex;align-items:center;padding:6px;margin:18px 0;gap:6px}
+.url input{width:0;flex:1;padding:6px 10px;font-size:16px}
+textarea{width:100%;height:180px;padding:16px;font:15px/1.7 monospace;margin:8px 0;resize:vertical;direction:ltr}
+code{overflow-wrap:anywhere;color:var(--mint);font-size:14px;direction:ltr;display:inline-block}
+.chart{display:flex;align-items:end;justify-content:space-around;gap:5px;margin-top:18px;height:142px}
+.chart div{display:grid;text-align:center;justify-items:center;gap:6px;font-size:11px;color:var(--sub)}
+.chart i{display:block;width:19px;background:#337c78;border-radius:8px 8px 4px 4px}
+.chart div:last-child i{background:var(--mint)}
+.platform{padding:20px 0;background:var(--card);border:1px solid var(--line);border-radius:18px;display:grid;gap:10px;justify-items:center}
+.warn{color:#ffd097}
+section{padding:8px 0}
+@media(max-height:700px){.hero{padding:0 0 9px}.hero h1{margin:5px 0 0}.card,.tile{padding:12px}.power{width:137px;height:137px}}
+@supports not (inset:0){.brand svg{margin-right:8px}.tile .icon{margin-inline-end:12px}.platform svg{margin-bottom:8px}}
+.plus{letter-spacing:1.6px;font-size:10px;border-radius:7px;background:#193d3b;color:var(--mint);padding:4px 6px;margin-left:3px}
+.choose{margin:0 auto 9px;padding:4px;width:100%;border-radius:15px;display:flex;background:#101f2c;align-items:center}
+.choose button{width:50%;font-size:14px;min-height:37px;border-radius:12px;color:var(--sub)}
+.choose .picked{background:#1b3f43;color:var(--mint);font-weight:bold}
+.chip{background:#192f4b;color:#b0cfff;padding:4px 9px;border-radius:9px;font-size:12px}
+.test{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;color:#b8d7ee;margin:8px 0 0;min-height:41px}
+body{font-family:Arial,sans-serif}
+.hero{padding:6px 0 14px}.power{height:clamp(144px,22vh,201px);width:clamp(144px,22vh,201px)}
+@media(max-height:735px){.power{width:139px;height:139px}.hero{padding-bottom:10px}.metrics{margin-top:2px}header{height:40px;margin-bottom:6px}.tile,.card{padding:12px}}
+
+:root{--bg:#09121d;--card:#111f30;--line:#21354a;--mint:#67f0ce;--sub:#acc2d6}
+body{background:radial-gradient(ellipse at 15% 0%,#142842 0,transparent 45%),var(--bg);min-height:100vh}
+.power{width:clamp(134px,19vh,174px);height:clamp(134px,19vh,174px)}
+.hero .label{margin-bottom:9px}
+.hero h1{margin-top:5px}
+.hero p,.info{font-size:12px;max-width:335px}
+.hero{padding:5px 0}
+.quick{width:100%;border-radius:17px;padding:13px 15px;gap:12px;display:flex;align-items:center;text-align:start;background:#142739;border:1px solid #284056;margin:4px 0 13px}
+.quick svg{color:var(--mint)}
+.quick span{flex:1}
+.lenscard{position:relative;overflow:hidden;text-align:start;width:100%;padding:20px;border:1px solid #3a516e;border-radius:22px;background:linear-gradient(130deg,#203752,#142a42 65%,#133c4d);margin:8px 0}
+.lenscard div{width:69%;position:relative}
+.lenscard b{font-size:20px;display:block;margin:7px 0}
+.lenscard small{color:#86f8de;font:700 11px Arial;letter-spacing:2px}
+.lenscard p{color:#d3e1f4}
+.lenscard svg{position:absolute;inset-inline-end:-16px;top:calc(50% - 72px)}
+.lenscard strong{display:block;color:var(--mint);margin-top:14px}
+@media(max-width:355px){.lenscard svg{width:105px}}
+</style>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+const paths={
+shield:'M12 2 3 5.5V11Q3 18 12 22Q21 18 21 11V5.5Z M8 12l3 3 5-6',
+power:'M12 2V11 M6 5.3A9 9 0 1 0 18 5.3',
+home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 16h6',
+web:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3Q4 12 12 21Q20 12 12 3',
+chart:'M4 20V10M12 20V4M20 20v-7',
+settings:'M4 6h8m4 0h4M4 12h2m4 0h10M4 18h10m4 0h2M16 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+dns:'M3 4h18v6H3zM3 14h18v6H3zM7 7h.1M7 17h.1M16 7h2M16 17h2',
+left:'m14 6-6 6 6 6',right:'m10 6 6 6-6 6',check:'M4 12l5 5 11-11',block:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M6 6l12 12',
+copy:'M9 9h11v12H9zM14 5V3H4v12h1',
+music:'M14 3v13a5 5 0 1 1-5-5M14 3q1 6 7 6',play:'M8 6v12l10-6z'
+}
+function icon(k,n=22){return '<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+let s,screenName='home',tm
+const app=document.querySelector('#app'),t=(ar,en)=>s.en?en:ar, f=n=>Number(n).toLocaleString('en-US'),esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+function send(op,v='',data=''){window.LocalPanel.dispatch(JSON.stringify({op,v,data}))}
+function page(p){screenName=p;paint();scrollTo(0,0)}
+function backPanel(){if(screenName==='home')return false;page(['allow','deny','clear'].includes(screenName)?'settings':'home');return true}
+function powerAction(){
+ const stop=!!s.up||s.shield==='starting';
+ send('device',stop?'off':'on');
+}
+function render(json){
+ const prev=s;
+ s=JSON.parse(json);
+ // Keep the button under the finger while the DNS metrics refresh.
+ if(prev&&screenName==='home'&&app.querySelector('.power')&&
+    ['en','shield','up','strict','switching'].every(k=>prev[k]===s[k])){
+  const nums=app.querySelectorAll('.metrics .num');
+  if(nums.length===2){
+   nums[0].textContent=f(s.stats[6]);nums[1].textContent=s.count?f(s.count):'…';
+   return;
+  }
+ }
+ const a=document.activeElement;if(a&&['TEXTAREA','INPUT'].includes(a.tagName))return;paint()}
+function tip(k){
+ const messages={
+ denied:['ما اشتغلت الحماية. تقدر تجرّب مرة ثانية.','Protection stayed off. You can try again.'],
+ stopError:['تعذر إرسال أمر الإيقاف. جرّب إيقاف من الإشعار.','Could not send stop. Try Stop in the notification.'],
+ vpnError:['تعذر تشغيل الفلتر المحلي. تأكد من إعدادات VPN.','Could not start. Check your VPN settings.'],
+ samsung:['افتح Samsung Internet ثم القائمة ثم أدوات حظر الإعلانات','Open the ad blockers menu in Samsung Internet'],
+ defaultBrowser:['من التطبيقات الافتراضية اختَر المتصفح','Open the default browser settings'],
+ saved:['انحفظت القواعد','Rules saved'],invalid:['اكتب نطاقات فقط، بحد أقصى 1000 نطاق','Use valid domains only, up to 1,000'],
+ cleared:['انمسح سجل الحجب والعدادات','Activity cleared'],copied:['تم نسخ اسم مزوّد DNS','DNS hostname copied'],
+ manual:['ابحث عن DNS خاص في الإعدادات','Search for Private DNS in Settings'],checking:['جارٍ اختبار النطاقين…','Checking two domains…'],
+ allowed:['نطاق الاختبار رجّع عنوان. الحجب غير مؤكّد.','The test domain resolved. Blocking is unconfirmed.'],
+ unknown:['تعذر الوصول للنطاق العادي. الاختبار غير حاسم.','Control lookup failed. Test inconclusive.'],
+ filtered:['النطاق العادي اشتغل، والإعلاني ما رجّع عنوان صالح. مؤشر على الحجب.','Control resolved. Ad domain failed or returned a sinkhole. Likely filtered.'],
+ updated:['تحدّثت قائمة الحجب','Filter updated'],failed:['تعذر التحديث. احتفظنا بالقائمة الحالية.','Update failed. Current list retained.'],
+ https:['أدخل رابط HTTPS صالح','Enter a valid HTTPS address'],error:['تعذر تحميل البيانات','Data unavailable']}
+ let el=document.getElementById('toast');el.innerHTML='<span>'+t(...messages[k])+'</span>';clearTimeout(tm);tm=setTimeout(()=>el.innerHTML='',4400)
+}
+function tile(k,a,b,d,blue=false){return '<button class="tile" onclick="page(\''+d+'\')"><span class="icon '+(blue?'blue':'')+'">'+icon(k)+'</span><div class="grow"><b>'+a+'</b><p>'+b+'</p></div>'+icon(t('left','right'),19)+'</button>'}
+function btn(txt,action,cls='go'){return '<button class="'+cls+'" onclick="'+action+'">'+txt+'</button>'}
+function row(a,b,x){return '<div class="row"><div class="grow"><b>'+a+'</b><p>'+b+'</p></div>'+x+'</div>'}
+function sw(key,a,b){return '<button class="row" role="switch" aria-checked="'+s[key]+'" onclick="send(\'toggle\',\''+key+'\')"><div class="grow"><b>'+a+'</b><p>'+b+'</p></div><span class="switch '+(s[key]?'y':'')+'"></span></button>'}
+function dnsLabel(){return {offline:t('ماكو شبكة نشطة','No active network'),default:t('إعداد DNS للألعاب والتطبيقات','Set up DNS for apps and games'),mull:t('Mullvad DNS فعّال على الشبكة','Mullvad DNS active on this network'),active:t('AdGuard DNS فعّال على الشبكة','AdGuard DNS active on this network'),other:t('راجع مزوّد DNS الحالي','Check current DNS provider')}[s.dns]}
+function selection(){
+ return '<div class="choose">'+btn(t('متوازن','Balanced'),s.strict?"send('profile')":"",!s.strict?'picked':'')+btn(t('مشدّد','Strict'),!s.strict?"send('profile')":"",s.strict?'picked':'')+'</div>'+
+ (s.switching?'<p>'+t('جارٍ تحميل القواعد…','Loading filters…')+'</p>':'')
+}
+function quick(){
+ return btn(icon('web')+'<span>'+t('افتح المتصفح','Open browser')+'</span>'+icon(t('left','right'),17),"send('start')","quick")
+}
+function home(){
+ const active=s.shield==='on',busy=s.shield==='starting',running=s.up||busy
+ const status={on:t('حماية الجهاز فعّالة','Protection active'),starting:t('جارٍ التشغيل…','Starting…'),check:t('نتأكد من الحماية…','Checking protection…'),offline:t('بانتظار الشبكة','Waiting for a network'),unverified:t('الحجب غير مؤكّد','Filtering unverified'),error:t('تعذّر التشغيل','Unable to start')}
+ const title=running?t('إيقاف الحماية','Stop protection'):t('تشغيل الحماية','Start protection')
+ const desc=running&&s.shield!=='unverified'&&!active?t('تقدر توقف الحماية حتى قبل اكتمال الفحص.','You can stop protection during the check.'):s.shield==='unverified'?t('ما وصلنا طلب الفحص. راجع إعدادات الشبكة.','No test lookup arrived. Check network settings.'):active?t('الفلتر يستقبل استعلامات DNS. بعض التطبيقات تستخدم محلّل خاص وتتجاوز الحجب.','DNS queries are reaching the filter. Apps with their own resolvers may bypass it.'):t('اضغط الزر ووافق على إذن أندرويد حتى تحجب نطاقات الإعلانات بالتطبيقات والألعاب.','Tap the button and approve Android’s prompt to filter ad domains in games and apps.')
+ return quick()+'<div class="hero '+(active?'on':'off')+'"><div class="label '+(['unverified','error'].includes(s.shield)?'bad':'')+'">'+(status[s.shield]||t('حماية الجهاز متوقفة','Device protection off'))+'</div><button aria-label="'+title+'" role="switch" aria-checked="'+!!running+'" class="power" onclick="powerAction()"><span class="center">'+icon('power')+'</span></button><h1><button onclick="powerAction()">'+title+'</button></h1><p>'+desc+'</p></div>'+
+ '<p class="info">'+t('يستخدم VPN محلي ويحل محل أي VPN شغّال. إيقافه ما يغيّر فلتر المتصفح أو DNS الخاص بالنظام.','Uses the VPN slot. Stopping it leaves browser filtering and Android Private DNS unchanged.')+'</p>'+
+ '<button class="card pair metrics" style="width:100%" onclick="page(\'chart\')"><div class="metric"><span class="num accent">'+f(s.stats[6])+'</span><small>'+t('طلب محجوب اليوم','Blocked today')+'</small></div><div><span class="num">'+(s.count?f(s.count):'…')+'</span><small>'+t('نطاق بالقائمة','List domains')+'</small></div></button>'+
+ selection()+
+ btn(t('خيارات بدون VPN','Options without VPN'),"page('dns')","test")
+}
+function lensCard(){
+ return btn('<svg viewBox="0 0 144 144" width="144" height="144" fill="none" stroke="#7dedda"><circle cx="72" cy="72" r="66" opacity=".18"/><circle cx="72" cy="72" r="51" stroke-dasharray="2 6"/><g transform="rotate(14 72 72)"><rect x="53" y="38" width="54" height="76" rx="8" fill="#245260"/><rect x="39" y="29" width="54" height="76" rx="8" fill="#102536"/><path d="M50 46h31M50 56h15M50 66h24M50 77h30M50 87h21" stroke-width="3" stroke-linecap="round"/><circle cx="89" cy="85" r="17" fill="#6df0ce"/><path d="M81 85h16M89 77v16" stroke="#113448" stroke-width="3"/></g></svg><div><small>TIME LENS</small><b>'+t('عدسة التغييرات','Change lens')+'</b><p>'+t('اضغط ◈ داخل المقال واحفظه. ارجع لنفس الرابط وشوف شنو تغيّر.','Tap ◈ to save article text. Revisit the same URL to compare.')+'</p><strong>'+t('مكتبتي','My library')+' · '+(s.saved||0)+'</strong></div>',"send('shelf')","lenscard")
+}
+function web(){
+ return '<h1>'+t('متصفح Sentinel','Sentinel browser')+'</h1><p>'+ (s.enabled?t('الحجب فعّال. اضغط العدّاد لإيقافه بتبويب واحد.','Filtering on. Tap the counter to pause for a tab.'):t('فلتر المتصفح متوقف من الإعدادات','Browser filter is disabled in Settings'))+
+ '</p><form class="url" onsubmit="event.preventDefault();send(\'open\',this.q.value)"><input name="q" type="text" enterkeyhint="go" dir="auto" placeholder="'+t('ابحث أو اكتب رابط','Search or enter a URL')+'"><button aria-label="Go" class="icon">'+icon(t('left','right'))+'</button></form>'+
+ quick()+lensCard()+btn(t('جرّب مقارنة الأسعار محلياً','Try a local price demo · AR'),"send('demo')","alt")+
+ '<p style="margin-top:12px">'+t('من قائمة ⋮ اختَر روابط بدون ضغط لمراجعة الوجهات قبل فتحها. جرّب إنقاذ الصفحة إذا تعطّل مشغّل.','Use ⋮ for No-click links to review destinations, or Repair to try restoring blocked resources.')+'</p>'+
+ '<div class="pair"><button class="platform" onclick="send(\'open\',\'https://m.youtube.com/\')"><span style="color:#ff6876">'+icon('play',30)+'</span>YouTube</button><button class="platform" onclick="send(\'open\',\'https://www.tiktok.com/\')">'+icon('music',30)+'TikTok</button></div>'+
+ '<div class="card"><b>'+t('افتح الروابط مباشرة','Open links directly')+'</b><p>'+t('إذا تختار Sentinel Lens كمتصفح افتراضي، تفتح روابط التطبيقات المدعومة هنا بدون نسخها. روابط HTTP نحاول نفتحها عبر HTTPS فقط.','Set Sentinel Lens as the default to handle supported web links. HTTP links are upgraded to HTTPS only.')+'</p><section>'+btn(t('اختيار المتصفح الافتراضي','Default browser'),"send('browser')","alt")+'</section></div>'+
+ '<div class="card"><b>'+t('حماية WitAnime','WitAnime protection')+'</b><p>'+t('روابط الزيارة تفتح بتبويب جديد بعد فحص الوجهة. نحجب النوافذ التلقائية وروابط الإعلان المعروفة. لإخفاء إعلان باقٍ اختر إخفاء عنصر من القائمة ثم المسه. الإخفاء مؤقت لحد تحديث الصفحة. إذا توقف مشغّل جرّب تعطيل فلترة المسار.','Tapped links can open new tabs. Automatic windows and known ad targets are blocked. Use Hide element in the menu then tap an ad to hide it until reload. If playback fails try disabling path filtering.')+'</p></div>'+
+ '<h2>'+t('من التطبيق للمتصفح','Open from another app')+'</h2><p>'+t('من قائمة مشاركة الفيديو اختَر Sentinel Lens. إذا ظهر زر تخطّي مدعوم على يوتيوب نحاول نضغطه تلقائياً، ونخفي بعض بطاقات الإعلانات على تيك توك. هاي ميزة تجريبية لنسخ الويب فقط.','Choose Sentinel Lens from the video share sheet. Experimental filtering attempts to skip eligible YouTube ads and hide some promoted TikTok cards on the web only.')+'</p><section><p>'+t('البحث عبر DuckDuckGo. المتصفح يدعم HTTPS ويحتفظ ببيانات المواقع والكوكيز المحلية.','Search uses DuckDuckGo. HTTPS only. Sites can store local data and cookies.')+'</p></section>'
+}
+function dns(){
+ return btn(icon(t('right','left'))+t('رجوع','Back'),'backPanel()','link')+
+ '<h1>'+t('خيارات بدون VPN','Options without VPN')+'</h1><p class="accent">'+dnsLabel()+'</p>'+
+ (s.host?'<code>'+esc(s.host)+'</code>':'')+
+ '<section><p>'+t('يقدر DNS الخاص يحجب نطاقات إعلانية بالألعاب والتطبيقات اللي تستخدم DNS النظام. بعض الإعلانات تجي من نفس مصدر الفيديو وتبقى ظاهرة.','Private DNS can filter ad domains in apps and games using system DNS. Ads served with videos may remain.')+'</p></section>'+
+ '<div class="card"><b>'+t('إعداد DNS خاص','Set up Private DNS')+'</b><p>'+t('انسخ اسم مزوّد واحد. راح يستلم استعلامات DNS النظام بعد التفعيل. سجّل إعدادك الحالي قبل التغيير.','Choose one provider. It will receive system DNS lookups when enabled. Note your old setting first.')+'</p>'+
+ '<button class="row" onclick="send(\'copy\')"><code class="grow">dns.adguard-dns.com</code>'+icon('copy')+'</button>'+
+ '<button class="row" onclick="send(&quot;copy&quot;,&quot;mull&quot;)"><code class="grow">adblock.dns.mullvad.net</code>'+icon('copy')+'</button>'+
+ '<section><p>'+t('على سامسونج افتح الاتصالات ← المزيد من إعدادات الاتصال ← DNS خاص. اختَر اسم مضيف مزوّد DNS خاص، الصق الاسم واحفظ.','On Samsung open Connections → More connection settings → Private DNS. Select provider hostname, paste and save.')+'</p></section>'+
+ btn(t('فتح إعدادات أندرويد','Open Android settings'),"send('settings')")+'</div>'+
+ '<p>'+t('للإلغاء ارجع لإعدادك السابق. حذف التطبيق أو إطفاء زر المتصفح ما يلغي DNS.','Restore your previous setting to undo. Turning off the browser filter or uninstalling Sentinel does not reset DNS.')+'</p>'+
+ '<section>'+btn(t('حاجبات Samsung Internet','Samsung Internet blockers'),"send('samsung')","link")+'<p>'+t('يفتح خيارات سامسونج لحجب عناصر الصفحة. التطبيق ما ينضاف تلقائياً لقائمة إضافات سامسونج.','Opens Samsung’s own blocker menu. Sentinel Lens is not a registered Samsung add-on.')+'</p></section>'+
+ '<h2>'+t('اختبار DNS','DNS check')+'</h2><p>'+t('نفحص نطاقاً عادياً وأربعة نطاقات إعلانية عبر DNS النظام. تعذّر الحل قد يعني حجباً أو مشكلة بالشبكة.','Checks one control and four ad hosts via Android DNS. A failed lookup can mean filtering or a network problem.')+'</p><section>'+(s.probing?t('جارٍ الفحص…','Checking…'):btn(t('افحص الآن','Check now'),"send('probe')","alt"))+'</section>'+
+ '<div class="card">'+['example.com','doubleclick.net','pagead2.googlesyndication.com','ads.unity3d.com','ads.tiktok.com'].map((host,i)=>row('<bdi>'+host+'</bdi>',i?'':t('نطاق المقارنة','Control'),'<small>'+(s.probe?(s.probe[i]==='1'?t('تم الحل','Resolved'):s.probe[i]==='0'?t('بلا عنوان صالح','No usable IP'):'?'):'—')+'</small>')).join('')+'</div>'+
+ (s.probe&&s.probe[0]!=='1'?'<p class="warn">'+t('فشل نطاق المقارنة. النتيجة غير حاسمة.','Control failed. Results inconclusive.')+'</p>':'')
+}
+function reason(code){return ({popup:t('نافذة','Popup'),navigation:t('رابط','Link'),cname:'CNAME',device:t('الجهاز','Device'),script:t('سكربت خارجي','Site script'),redirect:t('تحويل','Redirect'),list:t('قائمة النطاقات','Domain list'),custom:t('قاعدة مخصّصة','Custom rule'),path:t('المسار','URL path')})[code]||''}
+function chart(){
+ const max=Math.max(1,...s.stats),sum=s.stats.reduce((a,b)=>a+b,0)
+ let bars=s.stats.map((v,i)=>{let d=new Date();d.setDate(d.getDate()+i-6);return '<div>'+f(v)+'<i style="height:'+Math.max(3,Math.round(90*v/max))+'px"></i>'+d.toLocaleDateString(t("ar-IQ","en-US"),{weekday:"short"})+'</div>'}).join('')
+ return '<h1>'+t('نشاط الحجب','Filter activity')+'</h1><p>'+t('نعدّ الطلبات المحجوبة بالجهاز ومتصفح Sentinel. ممكن الإعلان الواحد يرسل عدة طلبات.','Blocked device lookups and browser requests. One ad may generate multiple requests.')+'</p><div class="card"><span class="num accent">'+f(sum)+'</span><p>'+t('خلال آخر ٧ أيام','Last 7 days')+'</p><div class="chart" dir="ltr">'+bars+'</div></div>'+
+ '<div class="card"><div class="split"><b>'+t('زمن استعلام DNS','DNS latency')+'</b><small dir="ltr">'+(s.doh?'DoH':'System')+'</small></div><div class="pair metrics" style="margin-top:16px" dir="ltr"><div class="metric"><span class="num accent">'+(s.samples?s.mid:'—')+'</span><small>P50 · ms</small></div><div><span class="num">'+(s.samples?s.tail:'—')+'</span><small>P95 · ms</small></div></div><p>'+t('آخر الردود الناجحة عبر الفلتر','Recent replies through filter')+' '+(s.samples||0)+' / 128 · '+t('الأخطاء','Errors')+' '+(s.errors||0)+'</p></div>'+
+ '<div class="line"><b>'+t('الإجمالي','All time')+' · '+f(s.total)+'</b>'+btn(t('مسح النشاط','Clear activity'),"page('clear')","link")+'</div>'+
+ '<div class="card">'+row(t('حجب عبر CNAME','CNAME blocks'),t('ضمن الإجمالي منذ التثبيت أو آخر مسح','Included in total since last reset'),f(s.aliases||0))+row(t('استعلامات الجلسة','Session queries'),t('طلبات DNS التي وصلت للفلتر','DNS queries received by the filter'),f(s.seen||0))+'</div>'+
+ '<h2>'+t('آخر الطلبات المحجوبة','Recent blocks')+'</h2><div class="card">'+(s.log.length?s.log.slice().reverse().map(([n,h,why])=>row('<bdi>'+esc(h)+'</bdi>',new Date(n).toLocaleString(t('ar-IQ','en-GB')),'<span class="chip">'+reason(why)+'</span>')).join(''):'<p>'+(!s.logging?t('تسجيل النطاقات متوقف','Domain history off'):t('ماكو طلبات محجوبة مسجلة لحد الآن.','No recorded blocks yet.'))+'</p>')+'</div>'
+}
+function settings(){
+ return '<h1>'+t('الإعدادات','Settings')+'</h1><p>'+t('المشدّد يستخدم قائمة أكبر. إذا تعطّل موقع جرّب المتوازن أو أضفه للسماح. القائمة مشتركة بين فلتر الجهاز والمتصفح.','Both filters share the list. If a site breaks, switch to Balanced or allow it.')+'</p><section>'+selection()+'</section><div class="card">'+
+ sw('doh',t('تشفير DNS • Cloudflare','DNS over HTTPS • Cloudflare'),t('يرسل استعلامات فلتر الجهاز المسموحة إلى Cloudflare. عند فشله قد يتوقف فتح المواقع حتى تطفّي الخيار.','Send allowed device lookups to Cloudflare. Failure can interrupt browsing until disabled.'))+
+ sw('enabled',t('فلترة المتصفح','Browser filter'),t('حجب طلبات الإعلانات والتتبّع','Block ad and tracker requests'))+
+ sw('paths',t('فلترة مسار الطلب','Request path filter'),t('يميّز بعض طلبات الإعلان حتى لو تشترك بنطاق الموقع.','Filter selected ad requests on shared domains.'))+
+ sw('clean',t('تنظيف الروابط','Clean links'),t('يحذف معرّفات التتبّع الشائعة من الروابط اللي تفتحها أو تشاركها.','Remove common tracking tags when opening or sharing links.'))+
+ sw('cosmetic',t('إخفاء العناصر','Hide page elements'),t('يشمل محاولة تخطّي الإعلانات القابلة للتخطّي','Includes experimental video ad skipping'))+
+ sw('logging',t('سجل النطاقات','Domain history'),t('آخر 60 طلب محجوب محلياً. إيقافه يمسح الأسماء.','Last 60 blocked hosts on device. Turning off clears names.'))+'</div>'+
+ tile('check',t('السماح','Allow list'),t('استثناء نطاقات من الفلترين','Exclude domains from both filters'),'allow')+
+ tile('block',t('حجب مخصص','Custom blocks'),t('نطاقات إضافية للحجب','Add more domains to block'),'deny')+
+ tile('dns',t('خيارات بدون VPN','Options without VPN'),dnsLabel(),'dns',true)+
+ '<div class="card"><b>'+t('خصوصية الاتصال','Connection privacy')+'</b><p>'+t('الفلتر المحلي يفحص أسماء المواقع ويرسل المسموح إلى محلّل الشبكة أو Cloudflare حسب اختيارك. ما يقرأ محتوى الاتصال. يحاول يشتغل بعد إعادة التشغيل إذا تركته مفعّل. بعض التطبيقات تستخدم محلّل خاص وتتجاوز الفلتر.','Local filtering checks hostnames. Allowed queries go to the network resolver or Cloudflare as selected. Content stays direct. If left on, Sentinel tries to resume after reboot. Apps with their own resolver can bypass filtering.')+'</p></div>'+
+ btn(icon('check',18)+t('فحص فلتر المتصفح','Browser filter test'),"send('lab')",'test')+
+ '<div class="card"><b dir="ltr">HaGeZi Multi '+(s.strict?'PRO':'LIGHT')+'</b><p>'+f(s.count)+' · GPL-3.0 · '+(s.updated?new Date(s.updated).toLocaleDateString():t('نسخة مضمّنة','Bundled'))+'</p><p>'+t('التحديث اليدوي يحمّل قائمة النطاقات من GitHub. تبقى القائمة الحالية إذا فشل التحميل.','Manual updates fetch the domain list from GitHub and retain existing rules if unavailable.')+'</p><section>'+
+ (s.busy?t('جارٍ التحديث…','Updating…'):btn(t('تحديث القائمة','Update list'),"send('update')","alt"))+'</section>'+
+ btn(t('المصدر والرخصة','Source and license'),"send('open','https://github.com/hagezi/dns-blocklists')","link")+'</div><small>Sentinel Lens · 4.0.3</small>'
+}
+function edit(){let allow=screenName==='allow';return btn(icon(t('right','left'))+t('رجوع','Back'),'backPanel()','link')+'<h1>'+(allow?t('السماح','Allow list'):t('حجب مخصص','Custom blocks'))+'</h1><p>'+t('نطاق واحد بكل سطر، بدون https أو مسارات. يشمل النطاقات الفرعية. السماح يتقدّم على الحجب ويعطّل الفلترة بصفحة الموقع المستثنى.','One domain per line. No scheme or path. Includes subdomains. Allow rules win and exempt entire matching pages.')+'</p><textarea id="rules" placeholder="example.org" spellcheck="false">'+esc(s[screenName])+'</textarea>'+btn(t('حفظ','Save'),"send('save',screenName,document.getElementById('rules').value)")}
+function clearView(){return '<h1>'+t('تمسح العدادات والسجل؟','Clear counts and history?')+'</h1><section>'+btn(t('تأكيد المسح','Clear activity'),"send('clear');page('chart')")+'</section>'+btn(t('إلغاء','Cancel'),"page('chart')","alt")}
+function paint(){
+ let doc=document.documentElement;doc.dir=t('rtl','ltr');doc.lang=t('ar','en');
+ const selected=['allow','deny','dns'].includes(screenName)?'settings':screenName==='clear'?'chart':screenName
+ let nav=['home','web','chart','settings'].map((k,i)=>btn(icon(k,23)+t(['الرئيسية','المتصفح','النشاط','الإعدادات'],['Home','Browser','Activity','Settings'])[i],"page('"+k+"')",selected===k?'sel':'')).join('')
+ app.innerHTML='<header><div class="brand">'+icon('shield',28)+'Sentinel<span class="plus">LENS</span></div>'+btn(t('EN','عربي'),"send('toggle','en')",'lang')+'</header>'+({home,web,chart,settings,dns,allow:edit,deny:edit,clear:clearView}[screenName])()+'<nav class="nav">'+nav+'</nav>'
+}
+</script></html>

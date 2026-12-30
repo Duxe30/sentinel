@@ -1,0 +1,36 @@
+<!doctype html><html lang="%%LANG%%" dir="%%DIR%%"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#09141e;color:#effaff;font-family:sans-serif;margin:0 auto;padding:16px 20px;max-width:500px}
+header,li,section{display:flex;align-items:center;justify-content:space-between}
+a{font-size:24px;text-decoration:none;color:#b2cbd6;padding:8px 14px;background:#163045;border-radius:16px}
+header{font-weight:bold;letter-spacing:1px;color:#58ebc5}h1{font-size:23px;margin:14px 0 4px}
+p{font-size:13px;line-height:1.6;color:#b3c9d8;margin:6px 0}ul{padding:0}li{font-size:14px;list-style:none;border-bottom:1px solid #203647;padding:9px 0}
+section{background:#112a36;border:1px solid #204151;padding:18px;margin:14px 0;border-radius:18px}
+b{font-size:13px;color:#58ebc5}strong{font-size:23px}i{display:none}.bad{color:#ffae8c}
+</style></head><body>
+<header><span>SENTINEL &nbsp; / &nbsp; LAB</span><a href="sentinel:close">×</a></header>
+<h1 id="title"></h1><p id="hint"></p><section><div id="state"></div><strong dir="ltr" id="score">…</strong></section>
+<ul id="rows"></ul><p id="detail"></p><div class="ad-banner" id="sample"></div>
+<script>
+const en=document.documentElement.lang==='en', t=(a,b)=>en?b:a, el=id=>document.getElementById(id);
+el('title').textContent=t('فحص محرك الحجب','Filter engine check');
+el('hint').textContent=t('طلبات تجريبية داخل WebView بردود محلية وقواعد اختبار ثابتة. ما نفتح مواقع خارجية ولا نغيّر عداداتك.','WebView requests with local responses and fixed test settings. No external pages or changes to your counters.');
+el('state').textContent=t('جارٍ الفحص…','Testing…');window.ran=[];
+window.report=function(checks){
+ let n=0;
+ function result(name,ok,blocked){
+  const row=document.createElement('li'),value=document.createElement('b');row.textContent=name;
+  value.textContent=ok?(blocked?t('محجوب','Blocked'):t('مسموح','Allowed')):t('فشل','Failed');
+  if(!ok)value.className='bad';else n++;
+  row.appendChild(value);el('rows').appendChild(row)
+ }
+ checks.forEach(([name,block,hit],i)=>result(name,hit&&!!window.ran[i]!==block,block));
+ result(t('إخفاء عنصر إعلاني','Cosmetic hiding'),getComputedStyle(el('sample')).display==='none',true);
+ const all=checks.length+1;
+ el('score').textContent=n+' / '+all;
+ el('state').textContent=n===all?t('نجحت كل الاختبارات','All checks passed'):t('راجع النتائج','Review results');
+ el('detail').textContent=t('النتيجة تخص هذه الحالات داخل المتصفح فقط. فحص DNS الجهاز منفصل.','These results cover the browser test cases only. System DNS has its own check.');
+ document.title='Sentinel Lab '+n+'/'+all
+};
+</script>

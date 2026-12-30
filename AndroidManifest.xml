@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="iq.dhergam.sentinelplus3" android:versionName="4.0.3" android:versionCode="8">
+<uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<application android:icon="@drawable/mark" android:allowBackup="false" android:label="Sentinel Lens" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar">
+<activity android:name="iq.dhergam.saff.Main" android:exported="true" android:windowSoftInputMode="adjustResize">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter><intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/></intent-filter>
+<intent-filter>
+ <action android:name="android.intent.action.VIEW"/>
+ <category android:name="android.intent.category.DEFAULT"/>
+ <category android:name="android.intent.category.BROWSABLE"/>
+ <data android:scheme="https"/><data android:scheme="http"/>
+</intent-filter></activity><activity android:name="iq.dhergam.saff.Browse" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" android:exported="false" android:configChanges="keyboardHidden|orientation|screenSize"/><activity android:name="iq.dhergam.saff.Lab" android:exported="false"/>
+<service android:name="iq.dhergam.saff.Shield" android:permission="android.permission.BIND_VPN_SERVICE" android:exported="true" android:foregroundServiceType="specialUse">
+ <intent-filter><action android:name="android.net.VpnService"/></intent-filter>
+ <meta-data android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON" android:value="false"/>
+ <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User enabled local DNS ad filter via split route VpnService"/>
+</service>
+<receiver android:name="iq.dhergam.saff.Resume" android:exported="false"><intent-filter>
+ <action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+</intent-filter></receiver>
+</application></manifest>

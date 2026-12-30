@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<style>body{margin:0;color:#eff6ff;background:#09121d;font:16px/1.6 system-ui;padding:7%}small{color:#70efcf;letter-spacing:2px}article{background:#142639;padding:21px;border-radius:20px;margin:20px 0;border:1px solid #284459}h1,h2,p{margin:6px 0}h1{font-size:24px}h2{color:#6ce8cc}button{font:inherit;color:#09231e;width:100%;background:#71ebc8;border:0;border-radius:15px;padding:13px;font-weight:bold}li{margin:10px 0;color:#bed0df}a{color:#8edbff}</style>
+<small>SENTINEL / LAB</small><h1>راقب تغيّر عرض</h1>
+هذا مثال تجريبي داخل الجهاز. ماكو بيع أو دفع.
+<article><h2>باقة الإنترنت المنزلية</h2><p id="price">السعر الشهري ٤٠ ألف دينار</p><p>السرعة ١٠٠ ميغابت بالثانية</p><p id="extra">التركيب برسوم إضافية</p></article>
+<button onclick="change()" id="toggle">اعرض السعر الجديد</button>
+<ol><li>اضغط ◈ أسفل المتصفح واحفظ النسخة الأولى.</li><li>اعرض السعر الجديد ورجع اضغط ◈.</li><li>اختَر «شنو تغيّر؟» حتى تشوف الفرق.</li></ol>
+<a href="https://example.org/?utm_medium=lab" onclick="event.preventDefault();this.textContent='اشتغل حدث الضغط'">مثال لرابط من قائمة الروابط</a>
+<script>
+let next=false;
+function change(){
+ next=!next;
+ document.getElementById('price').textContent=next?'السعر الشهري ٣٢ ألف دينار':'السعر الشهري ٤٠ ألف دينار';
+ document.getElementById('extra').textContent=next?'التركيب مجاني':'التركيب برسوم إضافية';
+ document.getElementById('toggle').textContent=next?'رجّع السعر الأول':'اعرض السعر الجديد';
+}
+</script></html>

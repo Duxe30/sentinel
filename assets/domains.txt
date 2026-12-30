@@ -1,0 +1,17 @@
+doubleclick.net googlesyndication.com googleadservices.com googletagservices.com
+ads.youtube.com adservice.google.com amazon-adsystem.com ads.twitter.com
+ads.tiktok.com analytics.tiktok.com ads-api.tiktok.com ads.reddit.com
+ads.yahoo.com ads.linkedin.com ads.pinterest.com ads.snapchat.com
+adnxs.com admob.com adform.net adroll.com adcolony.com adsrvr.org
+adtech.de adzerk.net applovin.com applvn.com chartboost.com criteo.com
+criteo.net casalemedia.com demdex.net exelator.com everesttech.net
+flashtalking.com indexww.com inmobi.com inmobi.net ironsrc.com
+ironsrc.mobi liftoff.io media.net mintegral.com mobvista.com
+moatads.com mopub.com openx.net outbrain.com pubmatic.com
+rubiconproject.com scorecardresearch.com smartadserver.com
+taboola.com teads.tv 3lift.com unityads.unity3d.com
+ads.unity3d.com adserver.unityads.unity3d.com vungle.com
+yieldmo.com yieldlab.net zedo.com bidr.io bidswitch.net
+districtm.io advertising.com innovid.com spotxchange.com
+spotx.tv quantserve.com ad.doubleclick.net adfox.ru
+trffk.g2afse.com

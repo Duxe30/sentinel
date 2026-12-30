@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Sentinel Local Build
+Signer #1 certificate SHA-256 digest: 6caea6c0eaf59429971e58e066efa1341dd2a268fb26bd78539cf1ca7afd581e
+Signer #1 certificate SHA-1 digest: 8411aa43ce2ba8a0c0ee249bcc23e92646883b0e
+Signer #1 certificate MD5 digest: e7dde69c556e1f98226fdcf0fccbbe90
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: b3ecc3aa49cf0603782bb627ab8c79bde1203c29ba078bf4bb942349533c2585
+Signer #1 public key SHA-1 digest: 0324dfdf9d86b2a6233bc490859a6642b96d9075
+Signer #1 public key MD5 digest: 50a7640fad58ee581b99742280b96afd

@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>اختبار النوافذ</title>
+<style>
+body{margin:0;padding:8%;background:#09121d;color:#eff6ff;font:16px/1.65 system-ui}
+small{color:#80f3d6;letter-spacing:2px}h1{font-size:25px;margin:10px 0}
+p{color:#b3c5db}button,a{display:block;box-sizing:border-box;background:#15283c;color:#d6f4ff;text-decoration:none;border:1px solid #35506d;border-radius:16px;padding:13px;text-align:center;font:inherit;margin:10px 0;width:100%}
+#visit{background:#67f0ce;color:#0a2329;font-weight:bold}#ad{color:#ffbf9d}
+#inside:target{color:#80f3d6}
+</style>
+<small>SENTINEL / LAB</small><h1>اختبار النوافذ</h1>
+<p>جرّب أول زرّين. كل واحد يفتح صفحة محلية بتبويب جديد. اضغط رجوع حتى تكمل الفحص.</p>
+<a id="visit" href="https://visit.invalid/sentinel-test" target="_blank" rel="noopener">زيارة الموقع</a>
+<button id="script" onclick="window.open('https://visit.invalid/sentinel-test','_blank')">زيارة عبر JavaScript</button>
+<p>الزر التالي يطلب مسار إعلان تجريبي. مع فلترة المسارات لازم تبقى هنا بدون تبويب فارغ.</p>
+<button id="ad" onclick="window.open('https://visit.invalid/adserver/click','_blank')">جرّب حجب الإعلان</button>
+<a id="same" href="#inside">رابط بنفس التبويب</a>
+<p id="inside">يتغيّر لون هذا السطر عند فتح الرابط الداخلي.</p>
+</html>

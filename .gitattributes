@@ -1,0 +1,4 @@
+* text=auto eol=lf
+assets/pro.txt -text
+assets/light.txt -text
+assets/COPYING.txt -text

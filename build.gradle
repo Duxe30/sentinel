@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+android {
+    namespace 'iq.dhergam.sentinelplus3'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'iq.dhergam.sentinelplus3'
+        minSdk 28
+        targetSdk 35
+        versionCode 8
+        versionName '4.0.3'
+    }
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDirs = ['java']
+        res.srcDirs = ['res']
+        assets.srcDirs = ['assets']
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildTypes.debug.applicationIdSuffix '.dev'
+}

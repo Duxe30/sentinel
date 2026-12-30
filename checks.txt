@@ -1,0 +1,27 @@
+All 17 rule checks passed. 91535 unique bundled domains.
+light verified, 91535 unique domains
+pro verified, 236646 unique domains
+656425 assertions passed
+DNS address swap, ID, checksums, errors, lengths, malformed input and 100k mutations passed
+Alias chains, exceptions, policy reload, malformed packets and 20000 mutations passed.
+Mixed packets: 50000 blocked and 50000 allowed by decision layer, desktop JVM time in ms 155
+Address checks passed
+Window gesture, foreground, tab limit, HTTPS, blocked hosts, paths, allow rules, LIGHT and PRO passed.
+Lens diff, sensitive queries, host scope, repair exceptions, meter passed
+PASS: Browse constructed without pre-attachment access
+Shield STOP passed: 5 states, duplicate stop, late packet, tunnel close, resume disabled, notification removed (JVM Android doubles)
+Dashboard actions, Arabic price change, extraction, links without click, popup guard passed.
+home [396, 810]
+dns [396, 1416]
+web [396, 1360]
+settings [396, 1624]
+chart [396, 1041]
+allow [396, 810]
+deny [396, 810]
+clear [396, 810]
+[]
+Synthetic ad fixtures, card recycling, negative controls passed
+Offline WitAnime simulation, late ad, overlay, player, hide and undo passed
+Panel passed in Arabic and English: 5 running states, held tap during repaint, label tap, off and re-enable control
+blocked click and POST form, safe link preserved
+Offline fixture generated separate target=_blank and window.open visits, mock ad URL and same-page anchor.
